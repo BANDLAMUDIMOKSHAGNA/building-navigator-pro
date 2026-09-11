@@ -86,15 +86,15 @@ export function findRoute(
   // Distance = graph path + short walk from each place footprint to its node.
   let distanceMeters =
     Math.hypot(
-      fromPlace.x + fromPlace.width / 2 - path[0].x,
-      fromPlace.y + fromPlace.height / 2 - path[0].y,
+      fromPlace.x + fromPlace.width / 2 - path[0]!.x,
+      fromPlace.y + fromPlace.height / 2 - path[0]!.y,
     ) / UNITS_PER_METER;
   for (let i = 1; i < path.length; i++) {
-    const a = path[i - 1];
-    const b = path[i];
+    const a = path[i - 1]!;
+    const b = path[i]!;
     distanceMeters += a.floorId === b.floorId ? euclid(a, b) : 22;
   }
-  const last = path[path.length - 1];
+  const last = path[path.length - 1]!;
   distanceMeters +=
     Math.hypot(
       toPlace.x + toPlace.width / 2 - last.x,
@@ -121,8 +121,8 @@ export function findRoute(
   ];
 
   for (let i = 1; i < path.length; i++) {
-    const a = path[i - 1];
-    const b = path[i];
+    const a = path[i - 1]!;
+    const b = path[i]!;
     if (a.floorId !== b.floorId) {
       const goingUp =
         (dataset.floors.find((f) => f.id === b.floorId)?.level ?? 0) >
@@ -137,7 +137,7 @@ export function findRoute(
     }
     const meters = euclid(a, b);
     const dir = b.x >= a.x ? "east" : "west";
-    const prevStep = steps[steps.length - 1];
+    const prevStep = steps[steps.length - 1]!;
     if (prevStep.icon === "straight" && prevStep.instruction.includes(dir)) {
       prevStep.distanceMeters += meters;
       prevStep.instruction = `Walk ${dir} along the corridor for ${Math.round(prevStep.distanceMeters)} m`;
