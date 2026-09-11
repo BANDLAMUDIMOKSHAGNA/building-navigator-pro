@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as BuildingsRouteImport } from './routes/buildings'
 import { Route as NavigateBuildingIdRouteImport } from './routes/navigate.$buildingId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BuildingsRoute = BuildingsRouteImport.update({
@@ -31,30 +37,34 @@ const NavigateBuildingIdRoute = NavigateBuildingIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/buildings': typeof BuildingsRoute
   '/navigate/$buildingId': typeof NavigateBuildingIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/buildings': typeof BuildingsRoute
   '/navigate/$buildingId': typeof NavigateBuildingIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/buildings': typeof BuildingsRoute
   '/navigate/$buildingId': typeof NavigateBuildingIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/buildings' | '/navigate/$buildingId'
+  fullPaths: '/' | '/admin' | '/buildings' | '/navigate/$buildingId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/buildings' | '/navigate/$buildingId'
-  id: '__root__' | '/' | '/buildings' | '/navigate/$buildingId'
+  to: '/' | '/admin' | '/buildings' | '/navigate/$buildingId'
+  id: '__root__' | '/' | '/admin' | '/buildings' | '/navigate/$buildingId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
   BuildingsRoute: typeof BuildingsRoute
   NavigateBuildingIdRoute: typeof NavigateBuildingIdRoute
 }
@@ -66,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/buildings': {
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
   BuildingsRoute: BuildingsRoute,
   NavigateBuildingIdRoute: NavigateBuildingIdRoute,
 }
