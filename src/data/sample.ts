@@ -251,7 +251,7 @@ function buildFloors(buildingId: string, specs: FloorSpec[]) {
           name: top.name,
           code: top.code,
           category: top.category,
-          description: top.description,
+          ...(top.description ? { description: top.description } : {}),
           x,
           y: TOP_Y,
           width: ROOM_W,
@@ -267,7 +267,7 @@ function buildFloors(buildingId: string, specs: FloorSpec[]) {
           name: bottom.name,
           code: bottom.code,
           category: bottom.category,
-          description: bottom.description,
+          ...(bottom.description ? { description: bottom.description } : {}),
           x,
           y: BOTTOM_Y,
           width: ROOM_W,
@@ -280,8 +280,8 @@ function buildFloors(buildingId: string, specs: FloorSpec[]) {
 
   // Vertical links: column 0 carries stairs (top) and elevator (bottom).
   for (let i = 0; i < specs.length - 1; i++) {
-    const a = `${buildingId}-f${specs[i].level}-c0`;
-    const b = `${buildingId}-f${specs[i + 1].level}-c0`;
+    const a = `${buildingId}-f${specs[i]!.level}-c0`;
+    const b = `${buildingId}-f${specs[i + 1]!.level}-c0`;
     edges.push({ id: `${buildingId}-v${i}`, from: a, to: b, verticalCostMeters: 22 });
   }
 
@@ -297,7 +297,7 @@ function assemble(): IndoorDataset {
 
   const dataset: IndoorDataset = { buildings, floors: [], places: [], nodes: [], edges: [] };
   buildings.forEach((b) => {
-    const part = buildFloors(b.id, specsByBuilding[b.id]);
+    const part = buildFloors(b.id, specsByBuilding[b.id]!);
     dataset.floors.push(...part.floors);
     dataset.places.push(...part.places);
     dataset.nodes.push(...part.nodes);

@@ -156,7 +156,15 @@ export function saveEdge(from: string, to: string, verticalCostMeters?: number) 
     (e) => (e.from === from && e.to === to) || (e.from === to && e.to === from),
   );
   if (exists) return;
-  dataset.edges = [...dataset.edges, { id: id("edg"), from, to, verticalCostMeters }];
+  dataset.edges = [
+    ...dataset.edges,
+    {
+      id: id("edg"),
+      from,
+      to,
+      ...(verticalCostMeters === undefined ? {} : { verticalCostMeters }),
+    },
+  ];
   emit();
 }
 
