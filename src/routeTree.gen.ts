@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BuildingsRouteImport } from './routes/buildings'
+import { Route as NavigateBuildingIdRouteImport } from './routes/navigate.$buildingId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const BuildingsRoute = BuildingsRouteImport.update({
   path: '/buildings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NavigateBuildingIdRoute = NavigateBuildingIdRouteImport.update({
+  id: '/navigate/$buildingId',
+  path: '/navigate/$buildingId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/buildings': typeof BuildingsRoute
+  '/navigate/$buildingId': typeof NavigateBuildingIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/buildings': typeof BuildingsRoute
+  '/navigate/$buildingId': typeof NavigateBuildingIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/buildings': typeof BuildingsRoute
+  '/navigate/$buildingId': typeof NavigateBuildingIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/buildings'
+  fullPaths: '/' | '/buildings' | '/navigate/$buildingId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/buildings'
-  id: '__root__' | '/' | '/buildings'
+  to: '/' | '/buildings' | '/navigate/$buildingId'
+  id: '__root__' | '/' | '/buildings' | '/navigate/$buildingId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BuildingsRoute: typeof BuildingsRoute
+  NavigateBuildingIdRoute: typeof NavigateBuildingIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BuildingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/navigate/$buildingId': {
+      id: '/navigate/$buildingId'
+      path: '/navigate/$buildingId'
+      fullPath: '/navigate/$buildingId'
+      preLoaderRoute: typeof NavigateBuildingIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BuildingsRoute: BuildingsRoute,
+  NavigateBuildingIdRoute: NavigateBuildingIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
